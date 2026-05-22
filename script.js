@@ -36,34 +36,3 @@ navLinks.forEach((link) => {
     }
   });
 });
-
-emailjs.init({
-  publicKey: "DjSHy_FKqNfPpGYKL",
-});
-
-const contactForm = document.getElementById("contact-form");
-if (contactForm) {
-  contactForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-
-    const templateParams = {
-      from_name: document.getElementById("name").value,
-      from_email: document.getElementById("email").value,
-      message: document.getElementById("message").value,
-      to_email: "mianhamid6426@gmail.com",
-    };
-
-    emailjs
-      .send("service_gmail", "template_contact", templateParams)
-      .then(
-        () => {
-          alert("Message sent successfully!");
-          contactForm.reset();
-        },
-        (error) => {
-          alert("Failed to send message. Please try again.");
-          console.error("EmailJS error:", error);
-        }
-      );
-  });
-}
